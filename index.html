@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATMANI Yassine – Portfolio BTS SIO SISR</title>
+
+  <!-- ===== POLICES ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <!-- ===== ICÔNES (Font Awesome CDN) ===== -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* =========================================================
+       VARIABLES & RESET
+    ========================================================= */
+    :root {
+      --navy:      #0d1b2a;   /* bleu marine profond */
+      --blue:      #1a3a5c;   /* bleu principal */
+      --accent:    #2d7dd2;   /* bleu vif accent */
+      --accent2:   #4a9eed;   /* accent clair hover */
+      --white:     #ffffff;
+      --offwhite:  #f4f7fb;
+      --gray-lt:   #e8eef5;
+      --gray:      #8a9ab5;
+      --text:      #1e2d40;
+      --card-bg:   #ffffff;
+      --shadow:    0 4px 24px rgba(13,27,42,.10);
+      --shadow-lg: 0 12px 40px rgba(13,27,42,.16);
+      --radius:    14px;
+      --transition: .3s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--offwhite);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar personnalisée */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+    /* =========================================================
+       BARRE DE NAVIGATION FIXE
+    ========================================================= */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(13,27,42,.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(45,125,210,.2);
+      padding: 0 2rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: box-shadow var(--transition);
+    }
+    nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,.3); }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--white);
+      letter-spacing: .02em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 0;
+      list-style: none;
+    }
+    .nav-links a {
+      display: block;
+      padding: .45rem .85rem;
+      font-size: .875rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.75);
+      text-decoration: none;
+      border-radius: 8px;
+      transition: color var(--transition), background var(--transition);
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--white);
+      background: rgba(45,125,210,.22);
+    }
+
+    /* Bouton hamburger mobile */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    /* =========================================================
+       HERO / ACCUEIL
+    ========================================================= */
+    #accueil {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, #1d4e8a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Cercles décoratifs en arrière-plan */
+    #accueil::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(45,125,210,.18) 0%, transparent 70%);
+      top: -100px; right: -150px;
+      pointer-events: none;
+    }
+    #accueil::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(74,158,237,.12) 0%, transparent 70%);
+      bottom: -80px; left: -100px;
+      pointer-events: none;
+    }
+
+    /* Grille de points */
+    .hero-dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      text-align: center;
+      animation: fadeUp .8s ease both;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(45,125,210,.22);
+      border: 1px solid rgba(45,125,210,.4);
+      color: var(--accent2);
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: .4rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 1.6rem;
+    }
+    .hero-badge i { font-size: .75rem; }
+
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      margin-bottom: .6rem;
+    }
+    .hero-name .highlight {
+      color: transparent;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .hero-title {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.7);
+      margin-bottom: 1.6rem;
+      letter-spacing: .02em;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: rgba(255,255,255,.6);
+      max-width: 520px;
+      margin: 0 auto 2.4rem;
+      line-height: 1.75;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================
+       BOUTONS
+    ========================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .75rem 1.6rem;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+      box-shadow: 0 4px 20px rgba(45,125,210,.4);
+    }
+    .btn-primary:hover {
+      background: var(--accent2);
+      box-shadow: 0 6px 28px rgba(45,125,210,.55);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,.3);
+      color: var(--white);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,.08);
+      border-color: rgba(255,255,255,.6);
+    }
+
+    .btn-sm {
+      padding: .55rem 1.1rem;
+      font-size: .82rem;
+      border-radius: 8px;
+    }
+
+    /* =========================================================
+       SECTIONS COMMUNES
+    ========================================================= */
+    section { padding: 5rem 2rem; }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .8rem;
+    }
+    .section-label::before {
+      content: '';
+      width: 18px; height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      font-size: 1rem;
+      color: var(--gray);
+      max-width: 540px;
+      line-height: 1.7;
+    }
+
+    /* =========================================================
+       SECTION : À PROPOS
+    ========================================================= */
+    #apropos {
+      background: var(--white);
+    }
+
+    .apropos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    .apropos-text p {
+      font-size: .975rem;
+      color: #4a5a70;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+
+    .apropos-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-top: 1.4rem;
+    }
+
+    .tag {
+      background: var(--gray-lt);
+      color: var(--blue);
+      font-size: .78rem;
+      font-weight: 500;
+      padding: .35rem .9rem;
+      border-radius: 100px;
+      border: 1px solid var(--gray-lt);
+      transition: background var(--transition), color var(--transition);
+    }
+    .tag:hover {
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    /* Frise d'infos */
+    .apropos-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .stat-card {
+      background: var(--offwhite);
+      border: 1px solid var(--gray-lt);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .stat-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white);
+      font-size: 1rem;
+      margin-bottom: .8rem;
+    }
+
+    .stat-label {
+      font-size: .78rem;
+      font-weight: 500;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: .2rem;
+    }
+
+    .stat-value {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    /* =========================================================
+       SECTION : COMPÉTENCES
+    ========================================================= */
+    #competences {
+      background: var(--offwhite);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.4rem;
+      margin-top: 2.8rem;
+    }
+
+    .skill-card {
+      background: var(--white);
+      border: 1px solid var(--gray-lt);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .skill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(45,125,210,.25);
+    }
+
+    .skill-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    /* couleurs variées pour les icônes */
+    .skill-icon.blue   { background: rgba(45,125,210,.12); color: var(--accent); }
+    .skill-icon.teal   { background: rgba(16,185,129,.12); color: #10b981; }
+    .skill-icon.orange { background: rgba(245,158,11,.12); color: #f59e0b; }
+    .skill-icon.purple { background: rgba(139,92,246,.12); color: #8b5cf6; }
+    .skill-icon.red    { background: rgba(239,68,68,.12);  color: #ef4444; }
+    .skill-icon.sky    { background: rgba(14,165,233,.12); color: #0ea5e9; }
+
+    .skill-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    .skill-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+    }
+    .skill-tool {
+      font-size: .73rem;
+      font-weight: 500;
+      background: var(--gray-lt);
+      color: #4a5a70;
+      padding: .25rem .65rem;
+      border-radius: 6px;
+      font-family: 'DM Mono', 'Courier New', monospace;
+    }
+
+    /* =========================================================
+       SECTION : RÉALISATIONS / TP
+    ========================================================= */
+    #realisations {
+      background: var(--white);
+    }
+
+    .tp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.6rem;
+      margin-top: 2.8rem;
+    }
+
+    .tp-card {
+      background: var(--card-bg);
+      border: 1px solid var(--gray-lt);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .tp-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(45,125,210,.3);
+    }
+
+    /* Zone image/screenshot */
+    .tp-screenshot {
+      height: 160px;
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Motif terminal dans la miniature */
+    .tp-screenshot::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,.03) 0px,
+        rgba(255,255,255,.03) 1px,
+        transparent 1px,
+        transparent 20px
+      );
+    }
+    .tp-screenshot-icon {
+      font-size: 2.8rem;
+      color: rgba(255,255,255,.2);
+      position: relative;
+    }
+    /* Badge statut */
+    .tp-status {
+      position: absolute;
+      top: 12px; right: 12px;
+      font-size: .7rem;
+      font-weight: 600;
+      padding: .3rem .75rem;
+      border-radius: 100px;
+      letter-spacing: .04em;
+    }
+    .tp-status.done   { background: rgba(16,185,129,.2);  color: #10b981; border: 1px solid rgba(16,185,129,.3); }
+    .tp-status.wip    { background: rgba(16,185,129,.2);  color: #10b981; border: 1px solid rgba(16,185,129,.3); }
+    .tp-status.todo   { background: rgba(16,185,129,.2);  color: #10b981; border: 1px solid rgba(16,185,129,.3); }
+
+    /* label système */
+    .tp-os {
+      position: absolute;
+      bottom: 12px; left: 12px;
+      font-size: .7rem;
+      font-weight: 600;
+      color: rgba(255,255,255,.6);
+      background: rgba(0,0,0,.3);
+      padding: .2rem .6rem;
+      border-radius: 6px;
+    }
+
+    .tp-body {
+      padding: 1.4rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .tp-number {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .tp-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .tp-desc {
+      font-size: .875rem;
+      color: #5a6a80;
+      line-height: 1.7;
+    }
+
+    /* Étapes (accordéon discret) */
+    .tp-steps summary {
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+    }
+    .tp-steps summary::before { content: '▶'; font-size: .6rem; transition: transform var(--transition); }
+    .tp-steps[open] summary::before { transform: rotate(90deg); }
+    .tp-steps-list {
+      margin-top: .6rem;
+      padding-left: 1rem;
+      border-left: 2px solid var(--gray-lt);
+      display: flex;
+      flex-direction: column;
+      gap: .35rem;
+    }
+    .tp-steps-list li {
+      font-size: .8rem;
+      color: #5a6a80;
+      list-style: none;
+      padding-left: .4rem;
+    }
+    .tp-steps-list li::before { content: '→ '; color: var(--accent); }
+
+    .tp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+    }
+
+    .tp-result {
+      font-size: .82rem;
+      color: #10b981;
+      background: rgba(16,185,129,.08);
+      border: 1px solid rgba(16,185,129,.2);
+      border-radius: 8px;
+      padding: .5rem .8rem;
+      display: flex;
+      align-items: flex-start;
+      gap: .5rem;
+    }
+    .tp-result i { flex-shrink: 0; margin-top: 2px; }
+
+    .tp-footer {
+      padding: 0 1.4rem 1.4rem;
+      display: flex;
+      gap: .6rem;
+      flex-wrap: wrap;
+    }
+
+    /* Bouton "Voir le projet" — dark */
+    .btn-dark {
+      background: var(--navy);
+      color: var(--white);
+      box-shadow: none;
+    }
+    .btn-dark:hover {
+      background: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================================
+       SECTION : STAGES
+    ========================================================= */
+    #stages {
+      background: var(--offwhite);
+    }
+
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+      gap: 1.8rem;
+      margin-top: 2.8rem;
+    }
+
+    .stage-card {
+      background: var(--white);
+      border: 1px solid var(--gray-lt);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .stage-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .stage-header {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      padding: 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .stage-num {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .stage-header-info { flex: 1; }
+    .stage-label { font-size: .72rem; font-weight: 600; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .08em; }
+    .stage-company {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--white);
+      margin: .2rem 0 .1rem;
+    }
+    .stage-period { font-size: .82rem; color: rgba(255,255,255,.55); display: flex; align-items: center; gap: .35rem; }
+
+    .stage-body { padding: 1.4rem; }
+
+    .stage-section-title {
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--accent);
+      margin-bottom: .7rem;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+    }
+
+    .stage-missions {
+      list-style: none;
+      margin-bottom: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+    }
+    .stage-missions li {
+      font-size: .875rem;
+      color: #4a5a70;
+      display: flex;
+      align-items: flex-start;
+      gap: .6rem;
+    }
+    .stage-missions li::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    .stage-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+    }
+    .stage-skill-tag {
+      font-size: .75rem;
+      font-weight: 500;
+      background: rgba(45,125,210,.1);
+      color: var(--accent);
+      padding: .3rem .75rem;
+      border-radius: 100px;
+      border: 1px solid rgba(45,125,210,.2);
+    }
+
+    /* Placeholder à compléter */
+    .placeholder-note {
+      font-size: .8rem;
+      font-style: italic;
+      color: #b0bcc8;
+      border: 1.5px dashed #d0dbe8;
+      border-radius: 8px;
+      padding: .6rem 1rem;
+      text-align: center;
+    }
+
+    /* =========================================================
+       SECTION : DOCUMENTS
+    ========================================================= */
+    #documents {
+      background: var(--white);
+    }
+
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin-top: 2.8rem;
+    }
+
+    .doc-card {
+      background: var(--offwhite);
+      border: 1px solid var(--gray-lt);
+      border-radius: var(--radius);
+      padding: 1.4rem 1rem;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .8rem;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      cursor: pointer;
+    }
+    .doc-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: rgba(45,125,210,.3);
+    }
+
+    .doc-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+    .doc-icon.pdf  { background: rgba(239,68,68,.1); color: #ef4444; }
+    .doc-icon.word { background: rgba(37,99,235,.1);  color: #2563eb; }
+    .doc-icon.attest { background: rgba(16,185,129,.1); color: #10b981; }
+
+    .doc-name {
+      font-weight: 600;
+      font-size: .875rem;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+    .doc-note {
+      font-size: .75rem;
+      color: var(--gray);
+    }
+    .doc-download {
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+    }
+
+    /* =========================================================
+       SECTION : CONTACT
+    ========================================================= */
+    #contact {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      padding: 5rem 2rem;
+    }
+
+    #contact .section-title { color: var(--white); }
+    #contact .section-label { color: var(--accent2); }
+    #contact .section-label::before { background: var(--accent2); }
+    #contact .section-subtitle { color: rgba(255,255,255,.55); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      text-decoration: none;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .contact-item:hover {
+      background: rgba(255,255,255,.12);
+      transform: translateX(4px);
+    }
+
+    .contact-item-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: rgba(45,125,210,.3);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent2);
+      flex-shrink: 0;
+    }
+
+    .contact-item-label {
+      font-size: .72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: rgba(255,255,255,.45);
+      margin-bottom: .1rem;
+    }
+    .contact-item-value {
+      font-size: .9rem;
+      font-weight: 500;
+      color: var(--white);
+    }
+
+    /* Carte décorative côté droit */
+    .contact-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 1.2rem;
+    }
+
+    .contact-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -.02em;
+    }
+
+    .contact-card-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--white);
+    }
+    .contact-card-sub {
+      font-size: .85rem;
+      color: rgba(255,255,255,.5);
+    }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+    footer {
+      background: #07111c;
+      padding: 2rem;
+      text-align: center;
+      font-size: .8rem;
+      color: rgba(255,255,255,.3);
+    }
+    footer span { color: rgba(255,255,255,.5); }
+
+    /* =========================================================
+       SÉPARATEUR DE SECTION
+    ========================================================= */
+    .section-divider {
+      width: 48px; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+      margin: .8rem 0 0;
+    }
+
+    /* =========================================================
+       ANIMATIONS
+    ========================================================= */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Reveal au scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Délais en cascade */
+    .reveal:nth-child(2) { transition-delay: .1s; }
+    .reveal:nth-child(3) { transition-delay: .2s; }
+    .reveal:nth-child(4) { transition-delay: .3s; }
+    .reveal:nth-child(5) { transition-delay: .4s; }
+    .reveal:nth-child(6) { transition-delay: .5s; }
+
+    /* =========================================================
+       RESPONSIVE MOBILE
+    ========================================================= */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px; left: 0; right: 0;
+        background: rgba(13,27,42,.98);
+        flex-direction: column;
+        padding: 1rem;
+        gap: .2rem;
+        border-bottom: 1px solid rgba(45,125,210,.2);
+      }
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: flex; }
+
+      .apropos-grid,
+      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+      .stages-grid { grid-template-columns: 1fr; }
+
+      .hero-cta { flex-direction: column; align-items: center; }
+    }
+
+    @media (max-width: 480px) {
+      .apropos-stats { grid-template-columns: 1fr 1fr; }
+      .docs-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       NAVIGATION FIXE
+  ========================================================= -->
+  <nav id="navbar">
+    <a href="#accueil" class="nav-logo">Y<span>.</span>Atmani</a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#realisations">Réalisations</a></li>
+      <li><a href="#stages">Stages</a></li>
+      <li><a href="#documents">Documents</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+
+  <!-- =========================================================
+       SECTION 1 : ACCUEIL / HERO
+  ========================================================= -->
+  <section id="accueil">
+    <div class="hero-dots"></div>
+    <div class="hero-content">
+
+      <div class="hero-badge">
+        <i class="fas fa-graduation-cap"></i>
+        BTS SIO – Option SISR
+      </div>
+
+      <h1 class="hero-name">
+        <span class="highlight">ATMANI</span><br>Yassine
+      </h1>
+
+      <p class="hero-title">
+        <i class="fas fa-server" style="margin-right:.4rem; opacity:.6;"></i>
+        Étudiant en administration systèmes &amp; réseaux
+      </p>
+
+      <p class="hero-desc">
+        Je suis étudiant en BTS SIO option SISR, spécialisé dans l'administration des
+        systèmes et réseaux. Ce portfolio présente mes réalisations professionnelles,
+        mes compétences techniques et mes expériences en stage.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#realisations" class="btn btn-primary">
+          <i class="fas fa-folder-open"></i> Voir mes TP
+        </a>
+        <a href="#contact" class="btn btn-outline">
+          <i class="fas fa-envelope"></i> Me contacter
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       SECTION 2 : À PROPOS
+  ========================================================= -->
+  <section id="apropos">
+    <div class="section-inner">
+
+      <div class="section-label">À propos</div>
+      <h2 class="section-title">Mon parcours</h2>
+      <div class="section-divider"></div>
+
+      <div class="apropos-grid">
+
+        <!-- Texte de présentation -->
+        <div class="apropos-text reveal">
+          <p>
+            Actuellement en <strong>BTS SIO option SISR</strong> au lycée Gaspard Monge,
+            je me forme à l'administration des systèmes d'information et des réseaux.
+            Ma formation m'a permis d'acquérir une solide base en Linux, en gestion
+            réseau et en virtualisation.
+          </p>
+          <p>
+            Je suis particulièrement intéressé par les <strong>réseaux</strong>,
+            les <strong>systèmes Linux</strong>, la <strong>cybersécurité</strong>
+            et l'<strong>administration serveur</strong>. J'apprécie la résolution
+            de problèmes techniques et le travail en environnement virtualisé.
+          </p>
+          <p>
+            Mon objectif professionnel est de devenir <strong>administrateur
+            systèmes et réseaux</strong> et de contribuer à la sécurité et à la
+            fiabilité des infrastructures informatiques.
+          </p>
+
+          <!-- Tags de compétences-clés -->
+          <div class="apropos-tags">
+            <span class="tag">Linux</span>
+            <span class="tag">Réseaux</span>
+            <span class="tag">Cybersécurité</span>
+            <span class="tag">Virtualisation</span>
+            <span class="tag">Administration serveur</span>
+            <span class="tag">BTS SIO SISR</span>
+          </div>
+        </div>
+
+        <!-- Cartes d'informations rapides -->
+        <div class="apropos-stats reveal">
+
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-school"></i></div>
+            <div class="stat-label">Formation</div>
+            <div class="stat-value">BTS SIO SISR</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="stat-label">Lycée</div>
+            <div class="stat-value">Gaspard Monge</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-bullseye"></i></div>
+            <div class="stat-label">Objectif</div>
+            <div class="stat-value">Admin Sys &amp; Réseaux</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+            <div class="stat-label">Expérience</div>
+            <div class="stat-value">3 stages réalisés</div>
+            <div class="stat-value">1 Job étudiant réalisés</div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       SECTION 3 : COMPÉTENCES
+  ========================================================= -->
+  <section id="competences">
+    <div class="section-inner">
+
+      <div class="section-label">Compétences</div>
+      <h2 class="section-title">Mes domaines techniques</h2>
+      <div class="section-divider"></div>
+      <p class="section-subtitle" style="margin-top:.8rem;">
+        Compétences acquises en cours, en TP et lors de mes stages en entreprise.
+      </p>
+
+      <div class="skills-grid">
+
+        <!-- Administration Linux -->
+        <div class="skill-card reveal">
+          <div class="skill-header">
+            <div class="skill-icon blue"><i class="fab fa-linux"></i></div>
+            <div class="skill-name">Administration Linux</div>
+          </div>
+          <div class="skill-tools">
+            <span class="skill-tool">Ubuntu</span>
+            <span class="skill-tool">Debian</span>
+            <span class="skill-tool">ESXi</span>
+          </div>
+        </div>
+
+        <!-- Réseaux -->
+        <div class="skill-card reveal">
+          <div class="skill-header">
+            <div class="skill-icon teal"><i class="fas fa-network-wired"></i></div>
+            <div class="skill-name">Réseaux</div>
+          </div>
+          <div class="skill-tools">
+            <span class="skill-tool">DHCP</span>
+            <span class="skill-tool">DNS</span>
+            <span class="skill-tool">Wi-Fi</span>
+            <span class="skill-tool">Wireshark</span>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div class="skill-card reveal">
+          <div class="skill-header">
+            <div class="skill-icon orange"><i class="fas fa-cogs"></i></div>
+            <div class="skill-name">Services Serveurs</div>
+          </div>
+          <div class="skill-tools">
+            <span class="skill-tool">serveur mail</span>
+            <span class="skill-tool">serveur dhcp</span>
+            <span class="skill-tool">supervision</span>
+            <span class="skill-tool">serveur DNS</span>
+          </div>
+        </div>
+
+        <!-- Virtualisation -->
+        <div class="skill-card reveal">
+          <div class="skill-header">
+            <div class="skill-icon purple"><i class="fas fa-cube"></i></div>
+            <div class="skill-name">Virtualisation</div>
+          </div>
+          <div class="skill-tools">
+            <span class="skill-tool">machines virtuelles</span>
+            <span class="skill-tool">Hyper-V</span>
+            <span class="skill-tool">VirtualBox</span>
+            <span class="skill-tool">ESXi</span>
+            <span class="skill-tool">proxmox</span>
+
+
+          </div>
+        </div>
+
+        <!-- Sécurité -->
+        <div class="skill-card reveal">
+          <div class="skill-header">
+            <div class="skill-icon red"><i class="fas fa-shield-alt"></i></div>
+            <div class="skill-name">Sécurité</div>
+          </div>
+          <div class="skill-tools">
+            <span class="skill-tool">pare-feu</span>
+            <span class="skill-tool">logs</span>
+            <span class="skill-tool">diagnostic</span>
+            <span class="skill-tool">iptables</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       SECTION 4 : RÉALISATIONS / TP
+  ========================================================= -->
+  <section id="realisations">
+    <div class="section-inner">
+
+      <div class="section-label">Réalisations</div>
+      <h2 class="section-title">Travaux Pratiques</h2>
+      <div class="section-divider"></div>
+      <p class="section-subtitle" style="margin-top:.8rem;">
+        TP réalisés en cours et en autonomie tout au long de ma formation BTS SIO SISR.
+      </p>
+
+      <div class="tp-grid">
+
+        <!-- ===== TP 1 : DHCP ===== -->
+        <div class="tp-card reveal">
+          <div class="tp-screenshot">
+            <i class="fas fa-server tp-screenshot-icon"></i>
+            <span class="tp-status done">✓ Réalisé</span>
+            <span class="tp-os">Ubuntu VM</span>
+          </div>
+          <div class="tp-body">
+            <div class="tp-number">TP</div>
+            <div class="tp-title">Mise en place d'un serveur DHCP</div>
+            <p class="tp-desc">
+              Configuration d'un serveur DHCP sous Ubuntu en machine virtuelle permettant
+              l'attribution automatique d'adresses IP aux clients du réseau local.
+            </p>
+
+            <!-- Étapes dépliables -->
+            <details class="tp-steps">
+              <summary>Étapes réalisées</summary>
+              <ul class="tp-steps-list">
+                <li>Configuration d'une IP statique sur le serveur</li>
+                <li>Installation du service <code>isc-dhcp-server</code></li>
+                <li>Configuration de la plage DHCP dans <code>/etc/dhcp/dhcpd.conf</code></li>
+                <li>Activation et démarrage du service (<code>systemctl</code>)</li>
+                <li>Tests client et vérification des baux DHCP</li>
+              </ul>
+            </details>
+
+            <!-- Résultat -->
+            <div class="tp-result">
+              <i class="fas fa-check-circle"></i>
+              Les clients reçoivent automatiquement une adresse IP depuis le serveur DHCP.
+            </div>
+          </div>
+          <div class="tp-footer">
+            <a href="#documents" class="btn btn-dark btn-sm">
+              <i class="fas fa-file-alt"></i> Voir le compte rendu
+            </a>
+            <!-- 📌 Remplacer le href="#" par le lien vers votre rapport -->
+          </div>
+        </div>
+
+        <!-- ===== TP 2 : Serveur Mail ===== -->
+        <div class="tp-card reveal">
+          <div class="tp-screenshot">
+            <i class="fas fa-envelope-open-text tp-screenshot-icon"></i>
+            <span class="tp-status done">✓ Réalisé</span>
+            <span class="tp-os">Debian · 172.30.14.3</span>
+          </div>
+          <div class="tp-body">
+            <div class="tp-number">TP</div>
+            <div class="tp-title">Mise en place d'un serveur mail</div>
+            <p class="tp-desc">
+              Déploiement d'un serveur de messagerie complet sous Debian avec Postfix (SMTP),
+              Dovecot (IMAP) et BIND9 (DNS) pour le domaine <em>yassine14.ac-monge.fr</em>.
+            </p>
+
+            <details class="tp-steps">
+              <summary>Étapes réalisées</summary>
+              <ul class="tp-steps-list">
+                <li>Configuration de la zone DNS avec enregistrements A et MX (BIND9)</li>
+                <li>Installation et configuration de Postfix (SMTP)</li>
+                <li>Création des utilisateurs mail système</li>
+                <li>Installation et configuration de Dovecot (IMAP)</li>
+                <li>Tests d'envoi/réception avec <code>mailutils</code> et Thunderbird</li>
+              </ul>
+            </details>
+
+            <div class="tp-tags">
+              <span class="skill-tool">Postfix</span>
+              <span class="skill-tool">Dovecot</span>
+              <span class="skill-tool">BIND9</span>
+              <span class="skill-tool">mailutils</span>
+              <span class="skill-tool">Thunderbird</span>
+            </div>
+
+            <div class="tp-result">
+              <i class="fas fa-check-circle"></i>
+              Envoi et réception de mails fonctionnels en local et via le domaine configuré.
+            </div>
+          </div>
+          <div class="tp-footer">
+            <a href="#documents" class="btn btn-dark btn-sm">
+              <i class="fas fa-file-alt"></i> Voir le compte rendu
+            </a>
+
+          </div>
+        </div>
+
+<!-- ===== TP  : Serveur DNS ===== -->
+        <div class="tp-card reveal">
+          <div class="tp-screenshot">
+            <i class="fas fa-envelope-open-text tp-screenshot-icon"></i>
+            <span class="tp-status done">✓ Réalisé</span>
+            <span class="tp-os">Debian</span>
+          </div>
+          <div class="tp-body">
+            <div class="tp-number">TP</div>
+            <div class="tp-title">Mise en place d'un serveur DNS</div>
+            <p class="tp-desc">
+              Déploiement d'un Mise en place d’un serveur DNS sous Linux avec BIND9, 
+              configuration des zones directe et inverse et validation de la résolution
+               de noms domaine.
+            </p>
+
+            <div class="tp-result">
+              <i class="fas fa-check-circle"></i>
+              Serveur DNS fonctionnel.
+            </div>
+          </div>
+          <div class="tp-footer">
+            <a href="#documents" class="btn btn-dark btn-sm">
+              <i class="fas fa-file-alt"></i> Voir le compte rendu
+            </a>
+
+          </div>
+        </div>
+
+        <!-- ===== TP 4 : Nextcloud ===== -->
+        <div class="tp-card reveal">
+          <div class="tp-screenshot" style="background: linear-gradient(135deg, #0e3d57, #1b6a9c);">
+            <i class="fas fa-cloud tp-screenshot-icon"></i>
+            <span class="tp-status todo">✓ Réalisé</span>
+          </div>
+          <div class="tp-body">
+            <div class="tp-number">TP</div>
+            <div class="tp-title">Nextcloud</div>
+            <p class="tp-desc">
+              Déploiement d'une solution de stockage en nuage privé avec Nextcloud,
+              gestion des utilisateurs et synchronisation de fichiers.
+            </p>
+            <div class="tp-tags">
+              <span class="skill-tool">Nextcloud</span>
+              <span class="skill-tool">Apache</span>
+              <span class="skill-tool">MariaDB</span>
+              <span class="skill-tool">PHP</span>
+            </div>
+          </div>
+            <div class="tp-footer">
+              <a href="#documents" class="btn btn-dark btn-sm">
+                <i class="fas fa-file-alt"></i> Voir le compte rendu
+              </a>
+            </div>
+        </div>
+
+        <!-- ===== TP 5 : Docker ===== -->
+        <div class="tp-card reveal">
+          <div class="tp-screenshot" style="background: linear-gradient(135deg, #0d2137, #0b3562);">
+            <i class="fab fa-docker tp-screenshot-icon"></i>
+            <span class="tp-status todo">✓ Réalisé</span>
+          </div>
+          <div class="tp-body">
+            <div class="tp-number">TP</div>
+            <div class="tp-title">Pare-Feu</div>
+            <p class="tp-desc">
+              Mise en place et configuration d’un pare-feu sous Linux avec nftables,
+               définition des règles de filtrage et sécurisation du réseau
+            </p>
+          </div>
+          <div class="tp-footer">
+              <a href="#documents" class="btn btn-dark btn-sm">
+                <i class="fas fa-file-alt"></i> Voir le compte rendu
+              </a>          </div>
+        </div>
+
+        <!-- ===== TP 6 : Zabbix ===== -->
+        <div class="tp-card reveal">
+          <div class="tp-screenshot" style="background: linear-gradient(135deg, #1a0a2e, #3d1a6b);">
+            <i class="fas fa-chart-line tp-screenshot-icon"></i>
+            <span class="tp-status todo">✓ Réalisé</span>
+          </div>
+          <div class="tp-body">
+            <div class="tp-number">TP</div>
+            <div class="tp-title">Wi-fi</div>
+            <p class="tp-desc">
+              Mise en place d’une borne WiFi sous contrôleur réseau,
+               configuration du réseau sans fil (SSID, sécurité)
+                et validation de la connectivité des clients
+            </p>
+            <div class="tp-tags">
+            </div>
+          </div>
+          <div class="tp-footer">
+              <a href="#documents" class="btn btn-dark btn-sm">
+                <i class="fas fa-file-alt"></i> Voir le compte rendu
+              </a>          </div>
+        </div>
+
+        <!-- ===== TP 7 : pfSense ===== -->
+        <div class="tp-card reveal">
+          <div class="tp-screenshot" style="background: linear-gradient(135deg, #1a2a0a, #2d4a10);">
+            <i class="fas fa-shield-alt tp-screenshot-icon"></i>
+            <span class="tp-status todo">✓ Réalisé</span>
+          </div>
+          <div class="tp-body">
+            <div class="tp-number">TP</div>
+            <div class="tp-title">pfSense / Portail captif</div>
+            <p class="tp-desc">
+              Configuration d'un pare-feu pfSense avec mise en place d'un
+              portail captif pour l'authentification des utilisateurs Wi-Fi.
+            </p>
+            <div class="tp-tags">
+              <span class="skill-tool">pfSense</span>
+              <span class="skill-tool">portail captif</span>
+              <span class="skill-tool">règles firewall</span>
+            </div>
+          </div>
+          <div class="tp-footer">
+              <a href="#documents" class="btn btn-dark btn-sm">
+                <i class="fas fa-file-alt"></i> Voir le compte rendu
+              </a>          </div>
+        </div>
+
+      </div><!-- fin tp-grid -->
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       SECTION 5 : STAGES
+  ========================================================= -->
+  <section id="stages">
+    <div class="section-inner">
+
+      <div class="section-label">Expérience</div>
+      <h2 class="section-title">Mes stages et jobs</h2>
+      <div class="section-divider"></div>
+      <p class="section-subtitle" style="margin-top:.8rem;">
+        Deux périodes de stage en entreprise dans le cadre de ma formation BTS SIO SISR.
+        Un stage en dehors de ma formation BTS SIO SISR.
+      </p>
+
+      <div class="stages-grid">
+
+        <!-- ===== Stage 1 ===== -->
+        <div class="stage-card reveal">
+          <div class="stage-header">
+            <div class="stage-num">S1</div>
+            <div class="stage-header-info">
+              <div class="stage-label">Stage 1</div>
+              <!-- 📌 Remplacer "À compléter" par le nom de l'entreprise -->
+              <div class="stage-company">Chez Josette</div>
+              <!-- 📌 Remplacer par la période réelle -->
+              <div class="stage-period"><i class="fas fa-calendar-alt"></i> 5 semaines, 1ère année de BTS SIO</div>
+            </div>
+          </div>
+
+          <div class="stage-body">
+
+            <div class="stage-section-title">
+              <i class="fas fa-tasks"></i> Missions réalisées
+            </div>
+            <ul class="stage-missions">
+              <li>Mise en place d’un espace de stockage et de partage de fichiers avec Nextcloud (installation, configuration et gestion des accès)</li>
+              <li>Participation à la communication de l’association sur les réseaux sociaux (publication de contenus, mise en avant des événements)</li>
+              <li>Création de supports visuels pour les événements à l’aide de Canva (affiches, publications réseaux sociaux)</li>
+              <li>Accueil et gestion de permanences au sein de l’association (contact avec le public, information et orientation)</li>
+            </ul>
+
+            <div class="stage-section-title" style="margin-top:1rem;">
+              <i class="fas fa-star"></i> Compétences développées
+            </div>
+            <div class="stage-skills">
+              <span class="stage-skill-tag">Autonomie</span>
+              <span class="stage-skill-tag">Communication</span>
+              <span class="stage-skill-tag">Résolution de problèmes</span>
+              <span class="stage-skill-tag">Gestion tickets</span>
+              <span class="stage-skill-tag">Relation client</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ===== Stage 2 ===== -->
+        <div class="stage-card reveal">
+          <div class="stage-header">
+            <div class="stage-num">S2</div>
+            <div class="stage-header-info">
+              <div class="stage-label">Stage 2</div>
+              <div class="stage-company">APSécurity</div>
+              <div class="stage-period"><i class="fas fa-calendar-alt"></i>5 semaines, 2ème année SIO</div>
+            </div>
+          </div>
+
+                    <div class="stage-body">
+
+            <div class="stage-section-title">
+              <i class="fas fa-tasks"></i> Missions réalisées
+            </div>
+            <ul class="stage-missions">
+              <li>Installation et configuration d’équipements de sécurité (caméras, systèmes de surveillance)</li>
+              <li>Participation à la mise en place de solutions de contrôle d’accès</li>
+              <li>Intervention sur site pour installation et maintenance des équipements</li>
+              <li>Diagnostic et résolution de problèmes techniques</li>
+            </ul>
+
+
+          </div>
+        </div>
+               <!-- ===== Stage 3 ===== -->
+        <div class="stage-card reveal">
+          <div class="stage-header">
+            <div class="stage-num">S2</div>
+            <div class="stage-header-info">
+              <div class="stage-label">Stage 3</div>
+              <div class="stage-company">Mairie de Charleville-Mézières</div>
+              <div class="stage-period"><i class="fas fa-calendar-alt"></i>4 semaines</div>
+            </div>
+          </div>
+
+                    <div class="stage-body">
+
+            <div class="stage-section-title">
+              <i class="fas fa-tasks"></i> Missions réalisées
+            </div>
+            <ul class="stage-missions">
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+            </ul>
+          </div>
+        </div>
+               <!-- ===== Stage 4 ===== -->
+        <div class="stage-card reveal">
+          <div class="stage-header">
+            <div class="stage-num">S2</div>
+            <div class="stage-header-info">
+              <div class="stage-label">Stage 4</div>
+              <div class="stage-company">Fibre Optique</div>
+              <div class="stage-period"><i class="fas fa-calendar-alt"></i>5 semaines</div>
+            </div>
+          </div>
+
+                    <div class="stage-body">
+
+            <div class="stage-section-title">
+              <i class="fas fa-tasks"></i> Missions réalisées
+            </div>
+            <ul class="stage-missions">
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+            </ul>
+          </div>
+        </div>
+       <!-- ===== Stage 3 ===== -->
+        <div class="stage-card reveal">
+          <div class="stage-header">
+            <div class="stage-num">S2</div>
+            <div class="stage-header-info">
+              <div class="stage-label">Travail</div>
+              <div class="stage-company">ThaiJap</div>
+              <div class="stage-period"><i class="fas fa-calendar-alt"></i> 8 mois</div>
+            </div>
+          </div>
+
+                    <div class="stage-body">
+
+            <div class="stage-section-title">
+              <i class="fas fa-tasks"></i> Missions réalisées
+            </div>
+            <ul class="stage-missions">
+              <li>Accueil des clients et prise de commandes</li>
+              <li>Service en salle (distribution des plats et boissons)</li>
+              <li>Participation à la préparation simple des plats (mise en place, dressage)</li>
+              <li>Gestion du flux de clients pendant les périodes d’affluence</li>
+              <li>Travail en équipe avec le personnel de cuisine et de salle</li>
+
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       SECTION 6 : DOCUMENTS
+  ========================================================= -->
+  <section id="documents">
+    <div class="section-inner">
+
+      <div class="section-label">Documents</div>
+      <h2 class="section-title">Mes ressources</h2>
+      <div class="section-divider"></div>
+      <p class="section-subtitle" style="margin-top:.8rem;">
+        Tous mes documents professionnels et comptes rendus de TP disponibles au téléchargement.
+      </p>
+
+      <div class="docs-grid">
+
+        <!-- CV -->
+        <!-- 📌 Remplacer href="#" par le chemin réel vers votre CV (ex: "docs/CV_Atmani_Yassine.pdf") -->
+        <a href="Bureau\Porte-Folio" class="doc-card reveal" download>
+          <div class="doc-icon pdf"><i class="fas fa-id-card"></i></div>
+          <div class="doc-name">Curriculum Vitæ</div>
+          <div class="doc-note">PDF · À jour</div>
+          <div class="doc-download"><i class="fas fa-download"></i> Télécharger</div>
+        </a>
+
+        <!-- Compte rendu DHCP -->
+        <a href="#" class="doc-card reveal" download>
+          <div class="doc-icon word"><i class="fas fa-file-alt"></i></div>
+          <div class="doc-name">Compte rendu DHCP</div>
+          <div class="doc-note">PDF · TP 01</div>
+          <div class="doc-download"><i class="fas fa-download"></i> Télécharger</div>
+        </a>
+
+        <!-- Compte rendu serveur mail -->
+        <a href="#" class="doc-card reveal" download>
+          <div class="doc-icon word"><i class="fas fa-file-alt"></i></div>
+          <div class="doc-name">Compte rendu Serveur Mail</div>
+          <div class="doc-note">PDF · TP 02</div>
+          <div class="doc-download"><i class="fas fa-download"></i> Télécharger</div>
+        </a>
+
+        <!-- Fiche E6 -->
+        <a href="#" class="doc-card reveal" download>
+          <div class="doc-icon pdf"><i class="fas fa-clipboard-list"></i></div>
+          <div class="doc-name">Compte rendu - Pare-Feu</div>
+          <div class="doc-note">PDF · Pare-Feu</div>
+          <div class="doc-download"><i class="fas fa-download"></i> Télécharger</div>
+        </a>
+
+        <!-- Attestation stage 1 -->
+        <a href="#" class="doc-card reveal" download>
+          <div class="doc-icon attest"><i class="fas fa-certificate"></i></div>
+          <div class="doc-name">Attestation Stage 1</div>
+          <div class="doc-note">PDF · Stage entreprise</div>
+          <div class="doc-download"><i class="fas fa-download"></i> Télécharger</div>
+        </a>
+
+        <!-- Attestation stage 2 -->
+        <a href="#" class="doc-card reveal" download>
+          <div class="doc-icon attest"><i class="fas fa-certificate"></i></div>
+          <div class="doc-name">Attestation Stage 2</div>
+          <div class="doc-note">PDF · Stage entreprise</div>
+          <div class="doc-download"><i class="fas fa-download"></i> Télécharger</div>
+        </a>
+                <a href="#" class="doc-card reveal" download>
+          <div class="doc-icon attest"><i class="fas fa-certificate"></i></div>
+          <div class="doc-name">Compte rendu TP - Wi-fi</div>
+          <div class="doc-note">PDF · Wi-fi</div>
+          <div class="doc-download"><i class="fas fa-download"></i> Télécharger</div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       SECTION 7 : CONTACT
+  ========================================================= -->
+  <section id="contact">
+    <div class="section-inner">
+
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Me contacter</h2>
+      <div class="section-divider"></div>
+      <p class="section-subtitle" style="margin-top:.8rem;">
+        N'hésitez pas à me contacter pour toute opportunité ou question.
+      </p>
+
+      <div class="contact-grid">
+
+        <!-- Informations de contact -->
+        <div class="contact-info">
+
+          <a href="mailto:yassy08@outlook.fr" class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value">atmani-yassine@outlook.fr</div>
+            </div>
+          </a>
+
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-user-graduate"></i></div>
+            <div>
+              <div class="contact-item-label">Formation</div>
+              <div class="contact-item-value">BTS SIO – Option SISR</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-school"></i></div>
+            <div>
+              <div class="contact-item-label">Lycée</div>
+              <div class="contact-item-value">Gaspard Monge</div>
+            </div>
+          </div>
+
+          <!-- 📌 Ajoutez d'autres liens (LinkedIn, GitHub…) si besoin -->
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fab fa-linkedin"></i></div>
+            <div>
+              <div class="contact-item-label">LinkedIn</div>
+              <div class="contact-item-value">ATMANI Yassine</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Carte avatar -->
+        <div class="contact-card">
+          <div class="contact-avatar">YA</div>
+          <div class="contact-card-name">ATMANI Yassine</div>
+          <div class="contact-card-sub">Étudiant BTS SIO SISR · Lycée Gaspard Monge</div>
+          <a href="mailto:yassy08@outlook.fr" class="btn btn-primary btn-sm">
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================= -->
+  <footer>
+    <p>© 2025 <span>ATMANI Yassine</span> · Portfolio BTS SIO SISR · Lycée Gaspard Monge</p>
+    <p style="margin-top:.4rem;">Conçu avec HTML, CSS &amp; JavaScript</p>
+  </footer>
+
+
+  <!-- =========================================================
+       JAVASCRIPT
+  ========================================================= -->
+  <script>
+    // -------------------------------------------------------
+    // 1. MENU HAMBURGER MOBILE
+    // -------------------------------------------------------
+    const navToggle = document.getElementById('navToggle');
+    const navLinks  = document.getElementById('navLinks');
+
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Fermer le menu au clic sur un lien
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // -------------------------------------------------------
+    // 2. NAVBAR : ombre au scroll
+    // -------------------------------------------------------
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // -------------------------------------------------------
+    // 3. LIEN ACTIF DANS LA NAVIGATION (selon la section visible)
+    // -------------------------------------------------------
+    const sections   = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navAnchors.forEach(a => a.classList.remove('active'));
+          const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { threshold: 0.35 });
+
+    sections.forEach(s => observer.observe(s));
+
+    // -------------------------------------------------------
+    // 4. ANIMATION "REVEAL" AU SCROLL (Intersection Observer)
+    // -------------------------------------------------------
+    const reveals = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target); // animer une seule fois
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    reveals.forEach(el => revealObserver.observe(el));
+  </script>
+
+</body>
+</html>
